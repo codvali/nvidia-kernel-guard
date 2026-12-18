@@ -1,0 +1,12 @@
+[Unit]
+Description=NVIDIA kernel module guard (auto-installs module after kernel upgrades)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/nvidia-kernel-guard.sh
+TimeoutStartSec=300
+
+[Install]
+WantedBy=multi-user.target
